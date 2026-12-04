@@ -129,7 +129,7 @@
     "video_id": "RPDAF-avFbE",
     "uploaded": true,
     "localized": true,
-    "public": false,
-    "commented": false
+    "public": true,
+    "commented": true
   }
 }

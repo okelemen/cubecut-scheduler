@@ -136,7 +136,7 @@
     "video_id": "-YFkWZZ51bI",
     "uploaded": true,
     "localized": true,
-    "public": false,
-    "commented": false
+    "public": true,
+    "commented": true
   }
 }

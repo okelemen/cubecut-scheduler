@@ -13,17 +13,17 @@ from publisher import ZONE, channel_check, metadata, oauth_token, slot_for, vali
 def check(date):
     token = oauth_token()
     channel_check(token)
-    release = f"media-{date}"
-    result = subprocess.run(
-        ["gh", "release", "view", release, "--repo", os.environ["GITHUB_REPOSITORY"],
-         "--json", "assets"], capture_output=True, text=True, check=True,
-    )
-    names = {item["name"] for item in json.loads(result.stdout)["assets"]}
     for time in ("14:00", "21:00"):
         slot = slot_for(date, time)
         if slot is None or slot.get("qa_passed") is not True:
             raise RuntimeError(f"Approved slot missing: {date} {time}")
         metadata(slot)
+        release = slot.get("media_release", f"media-{date}")
+        result = subprocess.run(
+            ["gh", "release", "view", release, "--repo", os.environ["GITHUB_REPOSITORY"],
+             "--json", "assets"], capture_output=True, text=True, check=True,
+        )
+        names = {item["name"] for item in json.loads(result.stdout)["assets"]}
         slug = slot["object"].lower().replace(" ", "-")
         localizations = json.loads((Path(__file__).parent / "metadata" /
                                     f"{slug}-localizations.json").read_text(encoding="utf-8"))

@@ -12,9 +12,10 @@ slot = slot_for(date, publication_time)
 if slot is None or slot.get("qa_passed") is not True:
     raise RuntimeError("No approved video for this publication slot")
 slug = slot["object"].lower().replace(" ", "-")
+release = slot.get("media_release", f"media-{date}")
 encrypted = ROOT / "media" / f"{slug}.enc"
 subprocess.run([
-    "gh", "release", "download", f"media-{date}",
+    "gh", "release", "download", release,
     "--repo", os.environ["GITHUB_REPOSITORY"],
     "--pattern", f"{encrypted.name}.part*",
     "--dir", str(encrypted.parent), "--clobber",

@@ -162,6 +162,26 @@
       "sha256": "b15e45b1d68435528541532c556d160f77946293c40c729287a10d4ce5048200",
       "qa_passed": true,
       "encrypted_parts": 24
+    },
+    {
+      "date": "2026-12-04",
+      "time": "14:00",
+      "object": "Salted Caramel Pretzel Chocolate Bar",
+      "video": "videos/salted-caramel-pretzel-chocolate-bar.mp4",
+      "sha256": "be98d837ff5c0d777ae69d831ad9f1258be399982908d4ae65214a839cf427fa",
+      "qa_passed": true,
+      "encrypted_parts": 24,
+      "media_release": "media-2026-11-29"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "21:00",
+      "object": "Basque Burnt Cheesecake",
+      "video": "videos/basque-burnt-cheesecake.mp4",
+      "sha256": "685044317863205706636fc82aaf2853aa8587a4906cfafa27261797fa833d63",
+      "qa_passed": true,
+      "encrypted_parts": 25,
+      "media_release": "media-2026-11-29"
     }
   ]
 }

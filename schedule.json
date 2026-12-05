@@ -182,6 +182,14 @@
       "qa_passed": true,
       "encrypted_parts": 25,
       "media_release": "media-2026-11-29"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "21:00",
+      "object": "Apple iPhone 16 Pro",
+      "video": "videos/apple-iphone-16-pro.mp4",
+      "sha256": "d9a99ff35cbe5eddbac56ad3e59269143a55ac48f9d0ff9a309b0665e5c0e0af",
+      "qa_passed": true
     }
   ]
 }

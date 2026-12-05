@@ -200,6 +200,16 @@
       "qa_passed": true,
       "encrypted_parts": 38,
       "media_release": "media-2026-12-06"
+    },
+    {
+      "date": "2026-12-06",
+      "time": "21:00",
+      "object": "Rubber Duck",
+      "video": "videos/rubber-duck.mp4",
+      "sha256": "40250b777b64e90f8159c923b7dde6d2ae2935ccea0fff3604047850d0523e83",
+      "qa_passed": true,
+      "encrypted_parts": 39,
+      "media_release": "media-2026-12-06"
     }
   ]
 }

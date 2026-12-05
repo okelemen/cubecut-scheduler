@@ -190,6 +190,16 @@
       "video": "videos/apple-iphone-16-pro.mp4",
       "sha256": "d9a99ff35cbe5eddbac56ad3e59269143a55ac48f9d0ff9a309b0665e5c0e0af",
       "qa_passed": true
+    },
+    {
+      "date": "2026-12-06",
+      "time": "14:00",
+      "object": "Yellow Dump Truck",
+      "video": "videos/yellow-dump-truck.mp4",
+      "sha256": "7eef0d6a84ccd3a4c38648ca1e590f38954ef0bcea3bdb35a0a3b06536557009",
+      "qa_passed": true,
+      "encrypted_parts": 38,
+      "media_release": "media-2026-12-06"
     }
   ]
 }

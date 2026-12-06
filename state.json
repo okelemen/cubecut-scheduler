@@ -150,7 +150,7 @@
     "video_id": "Z4B3_sljx34",
     "uploaded": true,
     "localized": true,
-    "public": false,
-    "commented": false
+    "public": true,
+    "commented": true
   }
 }

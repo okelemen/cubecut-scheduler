@@ -226,7 +226,7 @@
       "time": "21:00",
       "object": "Digital Camera",
       "video": "videos/digital-camera.mp4",
-      "sha256": "9e97eee287041bbe561018c2237a7b41a3c4e172d38bd44d9813c49abd01690f",
+      "sha256": "cce72e43c2f6f06e9ccc5495fd7a75fa55c85240b89c540bfbb6e3cd1eb61d91",
       "qa_passed": true,
       "encrypted_parts": 37,
       "media_release": "media-2026-12-07"

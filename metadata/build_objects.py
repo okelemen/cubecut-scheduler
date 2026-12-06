@@ -180,7 +180,7 @@ NAMES = {
 
 COUNTS = {"yellow-dump-truck": "14.1", "rubber-duck": "12.1",
           "game-controller": "11.1", "digital-camera": "12.7",
-          "toy-robot": "7.6", "twin-bell-alarm-clock": "8.6"}
+          "toy-robot": "7.8", "twin-bell-alarm-clock": "8.6"}
 for slug, names in NAMES.items():
     name, lower = names["en"]
     count = COUNTS[slug]

@@ -8,6 +8,62 @@ LOCALES = json.loads((ROOT / "egg-localizations.json").read_text(encoding="utf-8
 
 # title noun, opening noun phrase; all later sentences already use a generic object.
 NAMES = {
+    "game-controller": {
+        "en": ("Game Controller", "game controller"),
+        "es": ("Mando de videojuegos", "Un mando de videojuegos"),
+        "pt": ("Controle de videogame", "Um controle de videogame"),
+        "fr": ("Manette de jeu", "Une manette de jeu"),
+        "de": ("Spielecontroller", "Ein Spielecontroller"),
+        "it": ("Controller per videogiochi", "Un controller per videogiochi"),
+        "tr": ("Oyun kumandası", "Bir oyun kumandası"),
+        "ru": ("Игровой контроллер", "Один игровой контроллер"),
+        "ja": ("ゲームコントローラー", "ゲームコントローラー1台"),
+        "ko": ("게임 컨트롤러", "게임 컨트롤러 하나"),
+        "pl": ("Kontroler do gier", "Jeden kontroler do gier"),
+        "nl": ("Gamecontroller", "Eén gamecontroller"),
+        "uk": ("Ігровий контролер", "Один ігровий контролер"),
+        "lt": ("Žaidimų valdiklis", "Vienas žaidimų valdiklis"),
+        "ro": ("Controler de jocuri", "Un controler de jocuri"),
+        "sv": ("Spelkontroll", "En spelkontroll"),
+        "el": ("Χειριστήριο παιχνιδιών", "Ένα χειριστήριο παιχνιδιών"),
+        "cs": ("Herní ovladač", "Jeden herní ovladač"),
+        "hu": ("Játékvezérlő", "Egy játékvezérlő"),
+        "da": ("Spilcontroller", "En spilcontroller"),
+        "no": ("Spillkontroller", "En spillkontroller"),
+        "fi": ("Peliohjain", "Yksi peliohjain"),
+        "sk": ("Herný ovládač", "Jeden herný ovládač"),
+        "hr": ("Kontroler za igre", "Jedan kontroler za igre"),
+        "bg": ("Гейм контролер", "Един гейм контролер"),
+        "sr": ("Контролер за игре", "Један контролер за игре"),
+    },
+    "digital-camera": {
+        "en": ("Digital Camera", "digital camera"),
+        "es": ("Cámara digital", "Una cámara digital"),
+        "pt": ("Câmera digital", "Uma câmera digital"),
+        "fr": ("Appareil photo numérique", "Un appareil photo numérique"),
+        "de": ("Digitalkamera", "Eine Digitalkamera"),
+        "it": ("Fotocamera digitale", "Una fotocamera digitale"),
+        "tr": ("Dijital fotoğraf makinesi", "Bir dijital fotoğraf makinesi"),
+        "ru": ("Цифровой фотоаппарат", "Один цифровой фотоаппарат"),
+        "ja": ("デジタルカメラ", "デジタルカメラ1台"),
+        "ko": ("디지털 카메라", "디지털 카메라 한 대"),
+        "pl": ("Aparat cyfrowy", "Jeden aparat cyfrowy"),
+        "nl": ("Digitale camera", "Eén digitale camera"),
+        "uk": ("Цифровий фотоапарат", "Один цифровий фотоапарат"),
+        "lt": ("Skaitmeninis fotoaparatas", "Vienas skaitmeninis fotoaparatas"),
+        "ro": ("Aparat foto digital", "Un aparat foto digital"),
+        "sv": ("Digitalkamera", "En digitalkamera"),
+        "el": ("Ψηφιακή φωτογραφική μηχανή", "Μία ψηφιακή φωτογραφική μηχανή"),
+        "cs": ("Digitální fotoaparát", "Jeden digitální fotoaparát"),
+        "hu": ("Digitális fényképezőgép", "Egy digitális fényképezőgép"),
+        "da": ("Digitalkamera", "Et digitalkamera"),
+        "no": ("Digitalkamera", "Et digitalkamera"),
+        "fi": ("Digitaalikamera", "Yksi digitaalikamera"),
+        "sk": ("Digitálny fotoaparát", "Jeden digitálny fotoaparát"),
+        "hr": ("Digitalni fotoaparat", "Jedan digitalni fotoaparat"),
+        "bg": ("Цифров фотоапарат", "Един цифров фотоапарат"),
+        "sr": ("Дигитални фотоапарат", "Један дигитални фотоапарат"),
+    },
     "yellow-dump-truck": {
         "en": ("Yellow Dump Truck", "yellow dump truck"),
         "es": ("Camión volquete amarillo", "Un camión volquete amarillo"),
@@ -66,9 +122,11 @@ NAMES = {
     },
 }
 
+COUNTS = {"yellow-dump-truck": "14.1", "rubber-duck": "12.1",
+          "game-controller": "11.1", "digital-camera": "12.7"}
 for slug, names in NAMES.items():
     name, lower = names["en"]
-    count = "14.1" if slug == "yellow-dump-truck" else "12.1"
+    count = COUNTS[slug]
     tags = [lower, f"{lower} cutting", f"{lower} vs 1000 cuts", "CubeCut",
             "cutting ASMR", "knife ASMR", "satisfying cuts", "oddly satisfying",
             "cube cutting", "cubes", "3D animation", "shorts"]
@@ -88,9 +146,9 @@ for slug, names in NAMES.items():
         old_lead = body.split(separator, 1)[0]
         body = lead_noun + body[len(old_lead):]
         if lang == "ja":
-            body = body.replace("1,920万", "1,410万" if count == "14.1" else "1,210万")
+            body = body.replace("1,920万", f"{round(float(count) * 100):,}万")
         elif lang == "ko":
-            body = body.replace("1,920만", "1,410만" if count == "14.1" else "1,210만")
+            body = body.replace("1,920만", f"{round(float(count) * 100):,}만")
         else:
             body = body.replace("19,2", count.replace(".", ","))
         body = body.replace("#egg", "#" + lower.replace(" ", ""))

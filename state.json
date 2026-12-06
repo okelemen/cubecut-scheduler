@@ -157,7 +157,7 @@
     "video_id": "uDb_eHTTCPo",
     "uploaded": true,
     "localized": true,
-    "public": false,
-    "commented": false
+    "public": true,
+    "commented": true
   }
 }

@@ -220,6 +220,16 @@
       "qa_passed": true,
       "encrypted_parts": 34,
       "media_release": "media-2026-12-07"
+    },
+    {
+      "date": "2026-12-07",
+      "time": "21:00",
+      "object": "Digital Camera",
+      "video": "videos/digital-camera.mp4",
+      "sha256": "9e97eee287041bbe561018c2237a7b41a3c4e172d38bd44d9813c49abd01690f",
+      "qa_passed": true,
+      "encrypted_parts": 37,
+      "media_release": "media-2026-12-07"
     }
   ]
 }

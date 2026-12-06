@@ -210,6 +210,16 @@
       "qa_passed": true,
       "encrypted_parts": 39,
       "media_release": "media-2026-12-06"
+    },
+    {
+      "date": "2026-12-07",
+      "time": "14:00",
+      "object": "Game Controller",
+      "video": "videos/game-controller.mp4",
+      "sha256": "b3ee673e9414d79b19cc0aac11c748e6e4a3db9651939e0ca233efcbd143aa2e",
+      "qa_passed": true,
+      "encrypted_parts": 34,
+      "media_release": "media-2026-12-07"
     }
   ]
 }

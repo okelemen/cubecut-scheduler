@@ -8,6 +8,62 @@ LOCALES = json.loads((ROOT / "egg-localizations.json").read_text(encoding="utf-8
 
 # title noun, opening noun phrase; all later sentences already use a generic object.
 NAMES = {
+    "toy-robot": {
+        "en": ("Toy Robot", "toy robot"),
+        "es": ("Robot de juguete", "Un robot de juguete"),
+        "pt": ("Robô de brinquedo", "Um robô de brinquedo"),
+        "fr": ("Robot jouet", "Un robot jouet"),
+        "de": ("Spielzeugroboter", "Ein Spielzeugroboter"),
+        "it": ("Robot giocattolo", "Un robot giocattolo"),
+        "tr": ("Oyuncak robot", "Bir oyuncak robot"),
+        "ru": ("Игрушечный робот", "Один игрушечный робот"),
+        "ja": ("おもちゃのロボット", "おもちゃのロボット1体"),
+        "ko": ("장난감 로봇", "장난감 로봇 하나"),
+        "pl": ("Robot zabawka", "Jeden robot zabawka"),
+        "nl": ("Speelgoedrobot", "Eén speelgoedrobot"),
+        "uk": ("Іграшковий робот", "Один іграшковий робот"),
+        "lt": ("Žaislinis robotas", "Vienas žaislinis robotas"),
+        "ro": ("Robot de jucărie", "Un robot de jucărie"),
+        "sv": ("Leksaksrobot", "En leksaksrobot"),
+        "el": ("Παιχνίδι ρομπότ", "Ένα παιχνίδι ρομπότ"),
+        "cs": ("Hračkový robot", "Jeden hračkový robot"),
+        "hu": ("Játékrobot", "Egy játékrobot"),
+        "da": ("Legetøjsrobot", "En legetøjsrobot"),
+        "no": ("Lekrobot", "En lekrobot"),
+        "fi": ("Lelurobotti", "Yksi lelurobotti"),
+        "sk": ("Hračkársky robot", "Jeden hračkársky robot"),
+        "hr": ("Robot igračka", "Jedan robot igračka"),
+        "bg": ("Робот играчка", "Един робот играчка"),
+        "sr": ("Робот играчка", "Један робот играчка"),
+    },
+    "twin-bell-alarm-clock": {
+        "en": ("Twin Bell Alarm Clock", "twin bell alarm clock"),
+        "es": ("Despertador de dos campanas", "Un despertador de dos campanas"),
+        "pt": ("Despertador de duas campainhas", "Um despertador de duas campainhas"),
+        "fr": ("Réveil à deux cloches", "Un réveil à deux cloches"),
+        "de": ("Wecker mit zwei Glocken", "Ein Wecker mit zwei Glocken"),
+        "it": ("Sveglia a doppia campana", "Una sveglia a doppia campana"),
+        "tr": ("Çift zilli çalar saat", "Bir çift zilli çalar saat"),
+        "ru": ("Будильник с двумя звонками", "Один будильник с двумя звонками"),
+        "ja": ("ツインベル目覚まし時計", "ツインベル目覚まし時計1台"),
+        "ko": ("쌍종 알람시계", "쌍종 알람시계 하나"),
+        "pl": ("Budzik z dwoma dzwonkami", "Jeden budzik z dwoma dzwonkami"),
+        "nl": ("Wekker met twee bellen", "Eén wekker met twee bellen"),
+        "uk": ("Будильник із двома дзвінками", "Один будильник із двома дзвінками"),
+        "lt": ("Žadintuvas su dviem varpeliais", "Vienas žadintuvas su dviem varpeliais"),
+        "ro": ("Ceas deșteptător cu două clopoțele", "Un ceas deșteptător cu două clopoțele"),
+        "sv": ("Väckarklocka med två klockor", "En väckarklocka med två klockor"),
+        "el": ("Ξυπνητήρι με δύο κουδούνια", "Ένα ξυπνητήρι με δύο κουδούνια"),
+        "cs": ("Budík se dvěma zvonky", "Jeden budík se dvěma zvonky"),
+        "hu": ("Kétcsengős ébresztőóra", "Egy kétcsengős ébresztőóra"),
+        "da": ("Vækkeur med to klokker", "Et vækkeur med to klokker"),
+        "no": ("Vekkerklokke med to bjeller", "En vekkerklokke med to bjeller"),
+        "fi": ("Kaksikelloinen herätyskello", "Yksi kaksikelloinen herätyskello"),
+        "sk": ("Budík s dvoma zvončekmi", "Jeden budík s dvoma zvončekmi"),
+        "hr": ("Budilica s dva zvona", "Jedna budilica s dva zvona"),
+        "bg": ("Будилник с две камбанки", "Един будилник с две камбанки"),
+        "sr": ("Будилник са два звона", "Један будилник са два звона"),
+    },
     "game-controller": {
         "en": ("Game Controller", "game controller"),
         "es": ("Mando de videojuegos", "Un mando de videojuegos"),
@@ -123,7 +179,8 @@ NAMES = {
 }
 
 COUNTS = {"yellow-dump-truck": "14.1", "rubber-duck": "12.1",
-          "game-controller": "11.1", "digital-camera": "12.7"}
+          "game-controller": "11.1", "digital-camera": "12.7",
+          "toy-robot": "7.6", "twin-bell-alarm-clock": "8.6"}
 for slug, names in NAMES.items():
     name, lower = names["en"]
     count = COUNTS[slug]

@@ -206,9 +206,9 @@
       "time": "21:00",
       "object": "Rubber Duck",
       "video": "videos/rubber-duck.mp4",
-      "sha256": "40250b777b64e90f8159c923b7dde6d2ae2935ccea0fff3604047850d0523e83",
+      "sha256": "7e7dfb3bcdd049f1fd015c904989d53df855444f64d7c7eb662a07468d0dfabe",
       "qa_passed": true,
-      "encrypted_parts": 39,
+      "encrypted_parts": 38,
       "media_release": "media-2026-12-06"
     },
     {

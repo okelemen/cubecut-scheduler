@@ -227,7 +227,7 @@
       "object": "Digital Camera",
       "video": "videos/digital-camera.mp4",
       "sha256": "cce72e43c2f6f06e9ccc5495fd7a75fa55c85240b89c540bfbb6e3cd1eb61d91",
-      "qa_passed": true,
+      "qa_passed": false,
       "encrypted_parts": 37,
       "media_release": "media-2026-12-07"
     },

@@ -226,10 +226,11 @@
       "time": "21:00",
       "object": "Digital Camera",
       "video": "videos/digital-camera.mp4",
-      "sha256": "cce72e43c2f6f06e9ccc5495fd7a75fa55c85240b89c540bfbb6e3cd1eb61d91",
-      "qa_passed": false,
-      "encrypted_parts": 37,
-      "media_release": "media-2026-12-07"
+      "sha256": "fe1e1cd1edbcd3cb8359de24d1fd30bd2f8afe10bb9417b568a5e4f301acecde",
+      "qa_passed": true,
+      "encrypted_parts": 31,
+      "media_release": "media-2026-12-07",
+      "cut_alignment_version": 2
     },
     {
       "date": "2026-12-08",

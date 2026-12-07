@@ -16,6 +16,7 @@ on:
         options:
           - morning
           - evening
+          - relay-morning
           - relay-evening
       date:
         required: false
@@ -35,6 +36,24 @@ permissions:
   issues: write
 
 jobs:
+  relay-morning:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.slot == 'relay-morning' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TARGET_DATE: ${{ inputs.date }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Launch morning publication in its safe time window
+        shell: bash
+        run: |
+          set -euo pipefail
+          date="${TARGET_DATE:-$(TZ=Europe/Istanbul date +%F)}"
+          python3 wait_until.py "$date" 08:30
+          gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f slot=morning -f date="$date" -f dry_run=false -f recovery=false
+
   relay-evening:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.slot == 'relay-evening' }}
     runs-on: ubuntu-latest

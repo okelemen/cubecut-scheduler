@@ -238,7 +238,7 @@
       "object": "Toy Robot",
       "video": "videos/toy-robot.mp4",
       "sha256": "927efb4d5eecd075f1f06b4f8e8db992328eb233be1c257a8120d998114583e6",
-      "qa_passed": true,
+      "qa_passed": false,
       "encrypted_parts": 31,
       "media_release": "media-2026-12-08",
       "cut_alignment_version": 2
@@ -249,7 +249,7 @@
       "object": "Twin Bell Alarm Clock",
       "video": "videos/twin-bell-alarm-clock.mp4",
       "sha256": "dc657ee6901ffd34be7aefb2922a3f75c72672da5f268d8309bfdb0dd7c62c7c",
-      "qa_passed": true,
+      "qa_passed": false,
       "encrypted_parts": 33,
       "media_release": "media-2026-12-08",
       "cut_alignment_version": 2

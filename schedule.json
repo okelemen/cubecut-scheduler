@@ -248,10 +248,11 @@
       "time": "21:00",
       "object": "Twin Bell Alarm Clock",
       "video": "videos/twin-bell-alarm-clock.mp4",
-      "sha256": "2f9a752687bb47a8af355c034bb917a7286f4746651c08f1ae7efdf72b8baf0b",
-      "qa_passed": false,
-      "encrypted_parts": 38,
-      "media_release": "media-2026-12-08"
+      "sha256": "dc657ee6901ffd34be7aefb2922a3f75c72672da5f268d8309bfdb0dd7c62c7c",
+      "qa_passed": true,
+      "encrypted_parts": 33,
+      "media_release": "media-2026-12-08",
+      "cut_alignment_version": 2
     }
   ]
 }

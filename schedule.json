@@ -237,10 +237,11 @@
       "time": "14:00",
       "object": "Toy Robot",
       "video": "videos/toy-robot.mp4",
-      "sha256": "a17cc52fd99db97b955985fbf189bf2cb30e24111e26e9f01b9e89bddcc2a4a1",
-      "qa_passed": false,
-      "encrypted_parts": 36,
-      "media_release": "media-2026-12-08"
+      "sha256": "927efb4d5eecd075f1f06b4f8e8db992328eb233be1c257a8120d998114583e6",
+      "qa_passed": true,
+      "encrypted_parts": 31,
+      "media_release": "media-2026-12-08",
+      "cut_alignment_version": 2
     },
     {
       "date": "2026-12-08",

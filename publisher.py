@@ -126,6 +126,8 @@ def metadata(slot):
 def approved_video_path(slot):
     if slot.get("qa_passed") is not True or "video" not in slot or "sha256" not in slot:
         raise RuntimeError(f"Video not prepared for {slot['object']}")
+    if (slot["date"], slot["time"]) >= ("2026-12-07", "21:00") and slot.get("cut_alignment_version") != 2:
+        raise RuntimeError("Video lacks blade-to-fragment alignment QA")
     path = (ROOT / slot["video"]).resolve()
     if not path.is_relative_to(ROOT):
         raise RuntimeError("Approved video path escapes the repository")

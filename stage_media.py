@@ -52,6 +52,10 @@ def main():
         part = folder / f"{args.slug}.enc.part{i:02d}"
         part.write_bytes(encrypted[start:start+PART_BYTES])
         parts.append(part)
+    expected_names = {part.name for part in parts}
+    for stale in folder.glob(f"{args.slug}.enc.part*"):
+        if stale.name not in expected_names:
+            stale.unlink()
     release = f"media-{args.date}"
     if run("gh", "release", "view", release, "--repo", "okelemen/cubecut-scheduler", check=False).returncode:
         run("gh", "release", "create", release, "--repo", "okelemen/cubecut-scheduler",
@@ -63,7 +67,14 @@ def main():
     assets = json.loads(run("gh", "release", "view", release, "--repo",
                             "okelemen/cubecut-scheduler", "--json", "assets").stdout)["assets"]
     names = {asset["name"] for asset in assets}
-    if not {part.name for part in parts} <= names:
+    for stale in names - expected_names:
+        if stale.startswith(f"{args.slug}.enc.part"):
+            run("gh", "release", "delete-asset", release, stale,
+                "--repo", "okelemen/cubecut-scheduler", "--yes")
+    names = {asset["name"] for asset in json.loads(run(
+        "gh", "release", "view", release, "--repo",
+        "okelemen/cubecut-scheduler", "--json", "assets").stdout)["assets"]}
+    if {name for name in names if name.startswith(f"{args.slug}.enc.part")} != expected_names:
         raise RuntimeError("Not all encrypted parts appeared in the cloud release")
     print(f"{args.slug}: sha256={digest}, encrypted_parts={len(parts)}, release={release}")
 

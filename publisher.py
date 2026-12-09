@@ -123,7 +123,13 @@ def metadata(slot):
                        "containsSyntheticMedia": False}}
 
 
+def require_visual_physics_qa(slot):
+    if slot["date"] >= "2026-12-08" and slot.get("visual_physics_qa_version") != 1:
+        raise RuntimeError("Master lacks realistic product and blade clearance QA")
+
+
 def approved_video_path(slot):
+    require_visual_physics_qa(slot)
     if slot.get("qa_passed") is not True or "video" not in slot or "sha256" not in slot:
         raise RuntimeError(f"Video not prepared for {slot['object']}")
     if (slot["date"], slot["time"]) >= ("2026-12-07", "21:00") and slot.get("cut_alignment_version") != 2:
@@ -336,6 +342,7 @@ def main():
     if slot is None:
         print(f"SKIP: no approved video slot for {date} {publish_time}")
         return
+    require_visual_physics_qa(slot)
     if args.dry_run:
         if stage_name == "upload":
             approved_video_path(slot)

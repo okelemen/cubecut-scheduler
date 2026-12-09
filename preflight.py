@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 
-from publisher import ZONE, channel_check, metadata, oauth_token, slot_for, validate_localizations
+from publisher import ZONE, channel_check, metadata, oauth_token, require_visual_physics_qa, slot_for, validate_localizations
 
 
 def check(date):
@@ -17,6 +17,7 @@ def check(date):
         slot = slot_for(date, time)
         if slot is None or slot.get("qa_passed") is not True:
             raise RuntimeError(f"Approved slot missing: {date} {time}")
+        require_visual_physics_qa(slot)
         metadata(slot)
         release = slot.get("media_release", f"media-{date}")
         result = subprocess.run(
